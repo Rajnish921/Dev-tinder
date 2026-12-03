@@ -6,8 +6,8 @@ import { useNavigate } from "react-router-dom"; // <-- Add this line
 import { addUser } from "./utils/userSlice"; // Import the addUser action
 import { BASE_URL } from "./utils/constant";
 const Login = () => {
-  const [email, setEmail] = useState("rajnish@gmail.com");
-  const [password, setPassword] = useState("Rajnish@1235");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [LoginForm, setLoginForm] = useState(false);
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
@@ -26,7 +26,12 @@ const Login = () => {
       dispatch(addUser(res.data));
       return navigate("/"); // <-- Navigate to profile after successful login
     } catch (error) {
-      setError(error.response?.data?.message || "Login failed");
+      const data = error.response?.data;
+      setError(
+        typeof data === "string"
+          ? data
+          : data?.message || data?.error || error.message || "Login failed"
+      );
     }
   };
   const handleSignUp = async () => {
@@ -40,7 +45,12 @@ const Login = () => {
       dispatch(addUser(res.data.data));
       return navigate("/profile"); // <-- Navigate to profile after successful signup
     } catch (error) {
-      setError(error.response?.data?.message || "Signup failed");
+      const data = error.response?.data;
+      setError(
+        typeof data === "string"
+          ? data
+          : data?.message || data?.error || error.message || "Signup failed"
+      );
     }
   };
 
@@ -93,7 +103,7 @@ const Login = () => {
             <fieldset className="fieldset my-2">
               <legend className="fieldset-legend ">Password</legend>
               <input
-                type="input"
+                type="password"
                 className="input"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

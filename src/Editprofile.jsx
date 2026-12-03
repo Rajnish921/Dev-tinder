@@ -40,8 +40,13 @@ const Editprofile = ({ user }) => {
         setProfile(false);
       }, 2000); // Hide the toast after 3 seconds
     } catch (err) {
-      console.error("Error saving profile:", err.response.data);
-      // Handle error appropriately, e.g., show a notification
+      const data = err.response?.data;
+      setError(
+        typeof data === "string"
+          ? data
+          : data?.message || data?.error || err.message || "Failed to save profile"
+      );
+      console.error("Error saving profile:", data || err.message);
     }
   };
 

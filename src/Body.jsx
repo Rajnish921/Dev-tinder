@@ -20,8 +20,8 @@ const Body = () => {
       });
       dispatch(addUser(res.data)); // or res.data.user if needed
     } catch (err) {
-      if (err.status === 401) {
-        Navigate("/login ");
+      if (err.response?.status === 401 || err.status === 401) {
+        Navigate("/login");
       }
       console.error(err);
     }
